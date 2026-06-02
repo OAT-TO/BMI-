@@ -1,0 +1,169 @@
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>เครื่องคำนวณ BMI</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#eef0f5;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+    }
+
+    .container{
+      width:420px;
+      background:white;
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:25px;
+    }
+
+    .title h1{
+      font-size:32px;
+      margin-bottom:5px;
+    }
+
+    .title p{
+      color:gray;
+    }
+
+    .input-group{
+      margin-bottom:20px;
+    }
+
+    .input-group label{
+      display:block;
+      margin-bottom:8px;
+      font-weight:bold;
+    }
+
+    .input-group input{
+      width:100%;
+      padding:15px;
+      border:1px solid #ddd;
+      border-radius:12px;
+      font-size:18px;
+    }
+
+    button{
+      width:100%;
+      padding:16px;
+      background:#6677f5;
+      color:white;
+      border:none;
+      border-radius:14px;
+      font-size:22px;
+      font-weight:bold;
+      cursor:pointer;
+      margin-top:10px;
+      transition:0.3s;
+    }
+
+    button:hover{
+      background:#4f63f0;
+    }
+
+    .result{
+      margin-top:30px;
+      background:#e8f5ec;
+      padding:25px;
+      border-radius:16px;
+      display:none;
+    }
+
+    .result h2{
+      font-size:60px;
+      color:#177245;
+    }
+
+    .status{
+      font-size:28px;
+      font-weight:bold;
+      margin-top:5px;
+      color:#177245;
+    }
+
+    .desc{
+      margin-top:10px;
+      color:#666;
+    }
+
+    .bar{
+      width:100%;
+      height:12px;
+      background:#dfe7df;
+      border-radius:10px;
+      margin-top:20px;
+      overflow:hidden;
+    }
+
+    .fill{
+      height:100%;
+      width:0%;
+      background:#2fa866;
+      border-radius:10px;
+    }
+
+    .scale{
+      display:flex;
+      justify-content:space-between;
+      margin-top:8px;
+      font-size:14px;
+      color:#777;
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="title">
+      <h1>เครื่องคำนวณ BMI</h1>
+    </div>
+
+    <div class="input-group">
+      <label>น้ำหนัก (กิโลกรัม)</label>
+      <input type="number" id="weight" placeholder="เช่น 70">
+    </div>
+
+    <div class="input-group">
+      <label>ส่วนสูง (เซนติเมตร)</label>
+      <input type="number" id="height" placeholder="เช่น 170">
+    </div>
+
+    <button onclick="calculateBMI()">คำนวณ BMI</button>
+
+    <div class="result" id="resultBox">
+      <h2 id="bmiValue">0</h2>
+
+      <div class="status" id="statusText">
+        น้ำหนักปกติ
+      </div>
+
+      <p class="desc" id="descText">
+        น้ำหนักของคุณอยู่ในเกณฑ์ที่ดี
+      </p>
+
+    </div>
+
+  </div>
+
+</body>
+<script src="app.js"></script>
+</html>
